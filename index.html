@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Órbita Circular — jogo idle de gerenciamento de uma estação orbital de reciclagem espacial." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Órbita Circular — Estação de Reciclagem Orbital</title>
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body>
+  <div class="app-shell" id="app" data-app="orbita-circular">
+
+    <!-- ============================================================
+         BARRA SUPERIOR
+         ============================================================ -->
+    <header class="top-bar" role="banner" aria-label="Barra superior">
+      <div class="top-bar__brand">
+        <h1 class="top-bar__title">Órbita Circular</h1>
+        <p class="top-bar__subtitle">Estação de Reciclagem Orbital</p>
+      </div>
+
+      <dl class="top-bar__stats" aria-label="Indicadores da estação">
+        <div class="stat" data-stat="credits">
+          <dt class="stat__label">Créditos</dt>
+          <dd class="stat__value" id="stat-credits" data-stat-value="credits">25 Cr</dd>
+        </div>
+
+        <div class="stat" data-stat="research">
+          <dt class="stat__label">Pesquisa</dt>
+          <dd class="stat__value" id="stat-research" data-stat-value="research">0 DP</dd>
+        </div>
+
+        <div class="stat" data-stat="energy">
+          <dt class="stat__label">Energia</dt>
+          <dd class="stat__value" id="stat-energy" data-stat-value="energy">0 / 12 kW</dd>
+        </div>
+
+        <div class="stat" data-stat="stage">
+          <dt class="stat__label">Estágio</dt>
+          <dd class="stat__value" id="stat-stage" data-stat-value="stage">1</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- ============================================================
+         CORPO PRINCIPAL (sidebar + conteúdo + painel da estação)
+         ============================================================ -->
+    <div class="app-body">
+
+      <!-- ---------- MENU LATERAL ---------- -->
+      <aside class="sidebar" aria-label="Menu lateral">
+        <nav class="sidebar__nav" aria-label="Seções do jogo">
+          <div class="sidebar__list" role="tablist" aria-orientation="vertical">
+
+            <button
+              type="button"
+              class="sidebar__item is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-overview"
+              id="tab-overview"
+              data-tab="overview">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Visão Geral</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-machines"
+              id="tab-machines"
+              data-tab="machines">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Máquinas</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-inventory"
+              id="tab-inventory"
+              data-tab="inventory">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Estoque</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-research"
+              id="tab-research"
+              data-tab="research">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Pesquisas</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-contracts"
+              id="tab-contracts"
+              data-tab="contracts">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Contratos</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-expansion"
+              id="tab-expansion"
+              data-tab="expansion">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Expansão</span>
+            </button>
+
+            <button
+              type="button"
+              class="sidebar__item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-settings"
+              id="tab-settings"
+              data-tab="settings">
+              <span class="sidebar__icon" aria-hidden="true"></span>
+              <span class="sidebar__text">Configurações</span>
+            </button>
+
+          </div>
+        </nav>
+      </aside>
+
+      <!-- ---------- ÁREA PRINCIPAL DE CONTEÚDO DINÂMICO ---------- -->
+      <main class="main" id="main-content" role="main" tabindex="-1">
+
+        <section
+          class="panel is-active"
+          data-panel="overview"
+          id="panel-overview"
+          role="tabpanel"
+          aria-labelledby="tab-overview">
+          <header class="panel__header">
+            <h2 class="panel__title">Visão Geral</h2>
+          </header>
+          <div class="panel__body" data-panel-content="overview"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="machines"
+          id="panel-machines"
+          role="tabpanel"
+          aria-labelledby="tab-machines"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Máquinas</h2>
+          </header>
+          <div class="panel__body" data-panel-content="machines"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="inventory"
+          id="panel-inventory"
+          role="tabpanel"
+          aria-labelledby="tab-inventory"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Estoque</h2>
+          </header>
+          <div class="panel__body" data-panel-content="inventory"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="research"
+          id="panel-research"
+          role="tabpanel"
+          aria-labelledby="tab-research"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Pesquisas</h2>
+          </header>
+          <div class="panel__body" data-panel-content="research"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="contracts"
+          id="panel-contracts"
+          role="tabpanel"
+          aria-labelledby="tab-contracts"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Contratos</h2>
+          </header>
+          <div class="panel__body" data-panel-content="contracts"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="expansion"
+          id="panel-expansion"
+          role="tabpanel"
+          aria-labelledby="tab-expansion"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Expansão</h2>
+          </header>
+          <div class="panel__body" data-panel-content="expansion"></div>
+        </section>
+
+        <section
+          class="panel"
+          data-panel="settings"
+          id="panel-settings"
+          role="tabpanel"
+          aria-labelledby="tab-settings"
+          hidden>
+          <header class="panel__header">
+            <h2 class="panel__title">Configurações</h2>
+          </header>
+          <div class="panel__body" data-panel-content="settings"></div>
+        </section>
+
+      </main>
+
+      <!-- ---------- PAINEL DA ESTAÇÃO ORBITAL ---------- -->
+      <aside class="station-panel" aria-label="Estação orbital">
+        <header class="station-panel__header">
+          <h2 class="station-panel__title">Estação Orbital</h2>
+          <p class="station-panel__caption">Recicladora em órbita baixa</p>
+        </header>
+
+        <div class="station-panel__viewport">
+          <svg
+            class="station-svg"
+            id="station-svg"
+            data-station-view
+            viewBox="0 0 400 400"
+            role="img"
+            aria-label="Representação visual da estação orbital de reciclagem"
+            preserveAspectRatio="xMidYMid meet">
+            <!-- SVG vazio — pronto para receber a representação da estação orbital -->
+          </svg>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ============================================================
+         ÁREA DE NOTIFICAÇÕES
+         ============================================================ -->
+    <aside
+      class="notifications"
+      id="notifications"
+      aria-live="polite"
+      aria-atomic="false"
+      aria-label="Notificações">
+      <ul
+        class="notifications__list"
+        id="notifications-list"
+        role="list"
+        data-notifications-list>
+      </ul>
+    </aside>
+
+    <!-- ============================================================
+         NAVEGAÇÃO INFERIOR (dispositivos móveis)
+         ============================================================ -->
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+      <ul class="bottom-nav__list" role="list">
+
+        <li class="bottom-nav__entry">
+          <button
+            type="button"
+            class="bottom-nav__item is-active"
+            data-tab="overview"
+            aria-current="page">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Início</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="machines">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Máquinas</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="inventory">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Estoque</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="research">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Pesquisa</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="contracts">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Contratos</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="expansion">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Expansão</span>
+          </button>
+        </li>
+
+        <li class="bottom-nav__entry">
+          <button type="button" class="bottom-nav__item" data-tab="settings">
+            <span class="bottom-nav__icon" aria-hidden="true"></span>
+            <span class="bottom-nav__text">Ajustes</span>
+          </button>
+        </li>
+
+      </ul>
+    </nav>
+
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
