@@ -1,0 +1,160 @@
+/* ============================================================
+   ÓRBITA CIRCULAR — ANIMAÇÕES
+   Movimentos discretos, decorativos e respeitosos.
+   Todas as animações respeitam prefers-reduced-motion.
+   ============================================================ */
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes accentPulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes notificationSlide {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes subtleGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 12px var(--cyan-glow);
+  }
+}
+
+/* ============================================================
+   APLICAÇÃO DAS ANIMAÇÕES
+   ============================================================ */
+
+/* Transição de painéis ativos */
+.panel.is-active {
+  animation: fadeIn 200ms ease-out;
+}
+
+/* Rotação contínua dos anéis orbitais (::after do viewport) */
+.station-panel__viewport::after {
+  animation: orbitSpin var(--trans-orbit) linear infinite;
+}
+
+/* Pulsação suave na faixa de acento de cada indicador */
+.stat::before {
+  animation: accentPulse 4s ease-in-out infinite;
+}
+
+/* Cintilação muito discreta do campo de estrelas */
+.station-panel__viewport::after {
+  animation: orbitSpin var(--trans-orbit) infinite;
+}
+
+/* Entrada das notificações */
+.notifications__list > * {
+  animation: notificationSlide 200ms ease-out;
+}
+
+/* Hover suave dos itens da navegação inferior */
+.bottom-nav__item.is-active .bottom-nav__icon {
+  animation: subtleGlow 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   INTERAÇÕES DE HOVER E FOCO
+   ============================================================ */
+
+/* Sidebar: realce discreto do ícone ao passar o mouse */
+.sidebar__item:hover .sidebar__icon {
+  transform: scale(1.08);
+}
+
+/* Botões genéricos com transição consistente */
+button {
+  transition:
+    background-color var(--trans-fast),
+    color var(--trans-fast),
+    border-color var(--trans-fast),
+    transform var(--trans-fast);
+}
+
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .panel.is-active {
+    animation: none;
+  }
+
+  .station-panel__viewport::after {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .station-panel__viewport::before {
+    animation: none;
+  }
+
+  .stat::before {
+    animation: none;
+    opacity: 1;
+  }
+
+  .notifications__list > * {
+    animation: none;
+  }
+
+  .bottom-nav__item.is-active .bottom-nav__icon {
+    animation: none;
+  }
+}

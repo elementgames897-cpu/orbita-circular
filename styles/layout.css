@@ -1,0 +1,245 @@
+/* ============================================================
+   ÓRBITA CIRCULAR — LAYOUT
+   Responsável exclusivamente pela estrutura, grid e breakpoints.
+   Estética e componentes ficam em components.css.
+   ============================================================ */
+
+/* ---------- Shell principal ---------- */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: var(--topbar-height) 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.05), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(167, 139, 250, 0.04), transparent 45%),
+    var(--bg-primary);
+}
+
+/* ---------- Barra superior ---------- */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 0 var(--space-6);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-inset-top);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  min-width: 0;
+}
+
+.top-bar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.top-bar__stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ---------- Corpo (sidebar + main + station) ---------- */
+
+.app-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr var(--station-width);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.sidebar__nav {
+  display: block;
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.main {
+  min-width: 0;
+  padding: var(--space-6);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.station-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.station-panel__viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---------- Notificações (fixas por padrão) ---------- */
+
+.notifications {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-overlay);
+  width: 340px;
+  max-width: calc(100vw - var(--space-8));
+  pointer-events: none;
+}
+
+/* ---------- Navegação inferior (oculta em desktop) ---------- */
+
+.bottom-nav {
+  display: none;
+}
+
+/* ============================================================
+   BREAKPOINT: TABLET (≤ 1100px)
+   Estação orbital é removida; layout em duas colunas.
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .app-body {
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  .station-panel {
+    display: none;
+  }
+}
+
+/* ============================================================
+   BREAKPOINT: CELULAR (≤ 768px)
+   Layout em coluna única; navegação inferior visível;
+   barra superior reorganizada; estação ocupa faixa inferior.
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .app-shell {
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "topbar"
+      "content"
+      "bottomnav";
+  }
+
+  .top-bar {
+    grid-area: topbar;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .top-bar__brand {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .top-bar__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    width: 100%;
+    overflow: visible;
+  }
+
+  .app-body {
+    grid-area: content;
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: var(--space-4);
+    padding-bottom: var(--space-6);
+    overflow-y: visible;
+  }
+
+  .station-panel {
+    display: flex;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    min-height: 260px;
+    max-height: 340px;
+  }
+
+  .station-panel__viewport {
+    min-height: 200px;
+  }
+
+  .notifications {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(var(--bottom-nav-height) + var(--space-3) + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+  }
+
+  .bottom-nav {
+    display: block;
+    grid-area: bottomnav;
+  }
+}
+
+/* ============================================================
+   BREAKPOINT: CELULAR COMPACTO (≤ 400px)
+   Ajustes finos para telas muito estreitas.
+   ============================================================ */
+
+@media (max-width: 400px) {
+  .top-bar {
+    padding: var(--space-3);
+  }
+
+  .main {
+    padding: var(--space-3);
+  }
+
+  .station-panel {
+    min-height: 220px;
+    max-height: 280px;
+  }
+}
+
+/* ============================================================
+   ORIENTAÇÃO PAISAGEM EM CELULAR
+   Evita compressão excessiva do conteúdo.
+   ============================================================ */
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .station-panel {
+    display: none;
+  }
+}
